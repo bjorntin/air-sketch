@@ -11,7 +11,7 @@ const gesture = new Gesture();
 const ink = new Ink($('ink'));
 const hints = { pinch: 'Pinch to draw · Open to lift', point: 'Point to draw · Open to lift' };
 const backgrounds = ['Live Camera', 'Dim 60%', 'Dark Board'];
-let game, facing, color, timer, noticeTimer;
+let game, facing, partyFacing, color, timer, noticeTimer;
 let background = 0;
 let loaded = false;
 let suspended = false;
@@ -73,6 +73,7 @@ $('settings').onsubmit = event => {
   event.preventDefault();
   const form = new FormData(event.target);
   game = new Game({ seconds: Number(form.get('seconds')), category: form.get('category') });
+  partyFacing = form.get('camera') || 'environment';
   gesture.reset(form.get('gesture'));
   handoff();
 };
@@ -161,7 +162,7 @@ function restore() {
 
 function openStudio() {
   show('studio');
-  facing = game ? 'environment' : 'user';
+  facing = game ? partyFacing : 'user';
   ink.clear();
   ink.resize();
   $('ready').hidden = $('stats').hidden = $('guess').hidden = !game;
@@ -212,6 +213,7 @@ $('retry').onclick = connect;
 $('exit').onclick = home;
 $('camera').onclick = () => {
   facing = facing === 'user' ? 'environment' : 'user';
+  if (game) partyFacing = facing;
   connect();
 };
 $('background').onclick = () => {

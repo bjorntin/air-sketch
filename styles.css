@@ -89,7 +89,7 @@ footer svg { width: 15px; }
 h2 { font-weight: 900; font-size: clamp(2rem, 9vw, 2.65rem); line-height: 1.1; letter-spacing: -.055em; text-wrap: balance; overflow-wrap: anywhere; }
 .stack p, #ready p, dialog p { color: var(--muted); margin-top: 12px; }
 .action { width: 100%; min-height: 56px; font-weight: 850; font-size: 1.1rem; border-radius: 18px; margin-top: 32px; }
-#settings { display: grid; gap: clamp(16px, 4dvh, 32px); }
+#settings { display: grid; gap: clamp(12px, 2.8dvh, 24px); }
 #settings .action { margin-top: 4px; }
 fieldset { border: 0; padding: 0; min-width: 0; }
 legend { padding: 0; }

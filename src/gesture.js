@@ -9,7 +9,7 @@ function isDrawing(hand, mode, down, aspect) {
   if (palm < 1e-5) return false;
   if (mode === 'pinch') {
     const gap = distance(4, 8) / palm;
-    return down ? gap <= 0.52 : gap < 0.38;
+    return down ? gap <= 0.36 : gap < 0.27;
   }
   const extension = (distance(0, 8) - distance(0, 6)) / palm;
   return extension > (down ? 0.16 : 0.32)
