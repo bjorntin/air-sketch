@@ -1,5 +1,5 @@
 const prefix = 'air-sketch-' + self.registration.scope + '-';
-const version = prefix + 'v3';
+const version = prefix + 'v4';
 const files = [
   './', './index.html', './styles.css', './title.svg', './app.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',

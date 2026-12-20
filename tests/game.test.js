@@ -88,3 +88,27 @@ test('deadline wins a late Got It even without a timer callback', () => {
     assert.equal(game.remaining(deadline + 1), 0);
   }
 });
+
+test('free skips and repeated camera interruptions preserve the round, deadline and score', () => {
+  const game = new Game({ seconds: 45 });
+  game.reveal();
+  game.swap();
+  game.swap();
+  assert.equal(game.round, 1);
+  assert.equal(game.score, 0);
+  const word = game.word;
+  game.hide();
+  game.start(1000);
+  game.pause(3500);
+  game.pause(5500);
+  game.finish('correct', 6000);
+  assert.equal(game.score, 0);
+  assert.equal(game.remaining(100000), 43);
+  assert.equal(game.word, '');
+  game.resume(100000);
+  game.resume(101000);
+  assert.equal(game.remaining(142499), 1);
+  game.finish('correct', 142499);
+  assert.equal(game.score, 1);
+  assert.equal(game.word, word);
+});

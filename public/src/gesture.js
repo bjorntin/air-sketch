@@ -16,10 +16,11 @@ function isDrawing(hand, mode, down, aspect) {
     && [12, 16, 20].every(tip => distance(0, tip) / palm < (down ? 1.55 : 1.35));
 }
 
-// Match object-fit: cover, including the cropped edges and front camera reflection.
+// Match the preview's portrait letterboxing, landscape crop and front camera reflection.
 function project(hand, mode, frame) {
   const { width, height, videoWidth, videoHeight, mirrored } = frame;
-  const scale = Math.max(width / videoWidth, height / videoHeight);
+  const fit = height >= width ? Math.min : Math.max;
+  const scale = fit(width / videoWidth, height / videoHeight);
   let { x, y } = hand[8];
   if (mode === 'pinch') {
     x = (x + hand[4].x) / 2;

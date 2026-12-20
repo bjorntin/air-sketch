@@ -1,14 +1,14 @@
 # Air Sketch
 
-Phone-first, zero-backend Air-Drawing Pictionary Progressive Web App powered by vendored MediaPipe Hand Landmarker (`@mediapipe/tasks-vision`).
+Phone-first, zero-backend Air-Drawing Pictionary Progressive Web App powered by local vendored MediaPipe Hand Landmarker (`@mediapipe/tasks-vision`).
 
 Live app: https://bjorntin.github.io/air-sketch/
 
 ## Features
 
-- **Party Mode** (rear camera): secret word reveal privacy guard, 45/60/90s timer, 7 themed word packs (`Movies & TV`, `Wedding Night`, `Cartoons & Anime`, `Video Games`, `Singapore & Food`, `Animals`, `Objects & Actions`, plus `All Mixed`), score tracking, and clean PNG round export.
+- **Party Mode** (rear camera, portrait-first): secret word privacy guard, free `Skip Word` before the round starts, 45/60/90s timer, 8 themed word packs (`Movies & TV`, `Marvel`, `Disney & Pixar`, `Cartoons & Anime`, `Video Games`, `Singapore & Food`, `Animals`, `Objects & Actions`, plus `All Mixed` — 240 unique prompts), score tracking, pause/resume on backgrounding, and ink-only PNG round export.
 - **Solo Test** (front camera, mirrored): instant free-draw canvas for testing gestures and strokes.
-- **On-device tracking**: 1-Euro smoothing filter, palm-normalized pinch or point gesture detection with hysteresis and 2-frame debounce, 120ms occlusion grace, jump guard, audio pen cues, background dim levels, and offline service worker caching.
+- **On-device tracking & security**: 1-Euro smoothing filter, palm-normalized pinch or point gesture detection with hysteresis and 2-frame debounce, 120ms occlusion grace, jump guard, screen wake lock, audio/haptic pen cues, background dim levels, offline service worker caching (`v4`), strict Content-Security-Policy blocking all third-party network requests, and MediaPipe metrics transport stripped to no-ops.
 
 ## Run locally
 

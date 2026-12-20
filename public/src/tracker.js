@@ -31,6 +31,7 @@ export class Tracker {
   stop() {
     this.session++;
     cancelAnimationFrame(this.frame);
+    this.video.onerror = null;
     stopTracks(this.video.srcObject);
     this.video.srcObject = null;
   }
@@ -51,7 +52,7 @@ export class Tracker {
     const fail = error => {
       if (session !== this.session) return;
       this.stop();
-      if (stage === 'tracking') {
+      if (stage === 'tracking' && error.target !== video && error.type !== 'ended') {
         model = null;
         this.onError('Tracking unavailable', 'Check your connection and try again.');
       } else if (['NotAllowedError', 'SecurityError'].includes(error.name)) {
@@ -62,19 +63,32 @@ export class Tracker {
     };
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } },
-        audio: false,
-      });
+      const portrait = matchMedia('(orientation: portrait)').matches;
+      const [width, height] = portrait ? [720, 1280] : [1280, 720];
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode, width: { ideal: width }, height: { ideal: height },
+            aspectRatio: { ideal: width / height }, frameRate: { ideal: 30 },
+          },
+          audio: false,
+        });
+      } catch (error) {
+        if (session !== this.session) return;
+        if (!['OverconstrainedError', 'ConstraintNotSatisfiedError', 'TypeError'].includes(error.name)) throw error;
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode }, audio: false });
+      }
       if (session !== this.session) {
         stopTracks(stream);
         return;
       }
+      video.srcObject = stream;
       const [track] = stream.getVideoTracks();
       track.onended = fail;
+      video.onerror = fail;
       const mirrored = (track.getSettings().facingMode || facingMode) === 'user';
       video.classList.toggle('mirror', mirrored);
-      video.srcObject = stream;
       await video.play();
       if (session !== this.session) return;
       stage = 'tracking';

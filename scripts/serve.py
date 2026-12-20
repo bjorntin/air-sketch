@@ -22,6 +22,20 @@ class Handler(SimpleHTTPRequestHandler):
         '.webmanifest': 'application/manifest+json',
     }
 
+    def send_head(self):
+        path = Path(self.translate_path(self.path))
+        if path == PUBLIC:
+            path /= 'index.html'
+        if not path.resolve().is_relative_to(PUBLIC) or not path.is_file():
+            self.send_error(404)
+            return None
+        return super().send_head()
+
+    def end_headers(self):
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Permissions-Policy', 'camera=(self), microphone=()')
+        super().end_headers()
+
 
 def lan_addresses():
     if shutil.which('ifconfig') or shutil.which('ip'):

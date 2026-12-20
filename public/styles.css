@@ -94,7 +94,8 @@ h2 { font-weight: 900; font-size: clamp(2rem, 9vw, 2.65rem); line-height: 1.1; l
 fieldset { border: 0; padding: 0; min-width: 0; }
 legend { padding: 0; }
 .options, select { width: 100%; margin-top: 10px; background: #25223b; border: 1px solid var(--line); border-radius: 17px; }
-select { height: 56px; }
+select { display: block; height: 56px; font-size: 16px; }
+select, option { color: #fffef8; background-color: #25223b; }
 .options { display: flex; gap: 4px; padding: 5px; }
 .options label { flex: 1; text-align: center; border-radius: 12px; padding: 12px 0; cursor: pointer; position: relative; }
 .options input { position: absolute; opacity: 0; width: 1px; }
@@ -102,7 +103,7 @@ select { height: 56px; }
 .tag { display: block; color: var(--lime); font-size: .85rem; text-transform: uppercase; letter-spacing: .15em; margin-bottom: 10px; font-weight: 900; }
 .badge { display: inline-grid; place-items: center; width: 98px; height: 98px; border-radius: 32px; transform: rotate(-9deg); background: var(--lilac); color: var(--dark); margin-bottom: 32px; }
 .badge svg { width: 56px; height: 56px; }
-#word { font-size: clamp(2.2rem, 10vw, 3.5rem); margin-bottom: 28px; }
+#word { font-size: clamp(2rem, 9vw, 3rem); margin-bottom: 28px; }
 #art { display: block; margin: 20px auto 12px; border: 1px solid var(--line); max-width: 100%; max-height: 43dvh; border-radius: 18px; }
 dialog { width: min(90vw, 410px); border: 1px solid var(--line); border-radius: 26px; padding: 28px; background: #211e38; }
 dialog::backdrop { background: #060511d9; }
@@ -120,6 +121,9 @@ dialog strong { display: block; color: var(--lilac); margin: 16px 0 3px; }
 }
 video, #shade, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 video.mirror { transform: scaleX(-1); }
+@media (orientation: portrait) {
+  video { object-fit: contain; }
+}
 #shade { background: #0c0d19; opacity: 0; }
 #cursor {
   position: absolute;
@@ -175,7 +179,7 @@ video.mirror { transform: scaleX(-1); }
 #error { position: absolute; inset: 0; overflow: auto; background: var(--dark); padding: max(12vh, 44px) max(24px, (100vw - 420px) / 2); }
 #error .pill { margin-top: 24px; }
 @media (max-width: 365px) {
-  .page { padding-inline: 16px; }
+  .page { padding-inline: var(--side); }
   .mode { padding: 12px; gap: 10px; }
   .hud .icon { width: 34px; }
   #stats { gap: 4px; font-size: .85rem; }
@@ -189,8 +193,8 @@ video.mirror { transform: scaleX(-1); }
   h1 img { max-height: 30dvh; }
 }
 @media (orientation: landscape) and (max-height: 540px) {
-  .hud { top: 6px; left: var(--side); transform: none; width: 55%; }
-  .panel { right: var(--side); left: auto; transform: none; bottom: 8px; width: 300px; }
+  .hud { left: var(--side); transform: none; width: 55%; }
+  .panel { right: var(--side); left: auto; transform: none; width: 300px; }
   #notice { left: 25%; }
   #ready { padding: 12px; }
 }

@@ -14,7 +14,8 @@ const backgrounds = ['Live Camera', 'Dim 60%', 'Dark Board'];
 let game, facing, color, timer, noticeTimer;
 let background = 0;
 let loaded = false;
-let pausedAt = null;
+let suspended = false;
+let wakeLock;
 
 function show(id) {
   for (const page of document.querySelectorAll('main > section')) page.hidden = page.id !== id;
@@ -28,10 +29,11 @@ function notice(text) {
   noticeTimer = setTimeout(() => { $('notice').hidden = true; }, 2200);
 }
 
-document.addEventListener('click', () => audio.unlock(), { capture: true, once: true });
+document.addEventListener('click', () => audio.unlock(), { capture: true });
 for (const button of document.querySelectorAll('.audio')) {
   button.onclick = () => {
     audio.enabled = !audio.enabled;
+    audio.unlock();
     for (const control of document.querySelectorAll('.audio')) {
       control.setAttribute('aria-pressed', audio.enabled);
       control.querySelector('use').setAttribute('href', audio.enabled ? '#ic-sound' : '#ic-mute');
@@ -41,6 +43,13 @@ for (const button of document.querySelectorAll('.audio')) {
 }
 
 function home() {
+  if (game && (game.phase === 'live' || game.round > 1 || game.score > 0)) {
+    game.pause(performance.now());
+    if (!window.confirm('End this party and clear the score?')) {
+      if (loaded) game.resume(performance.now());
+      return;
+    }
+  }
   closeCamera();
   game = null;
   $('word').textContent = $('answer').textContent = '';
@@ -105,33 +114,49 @@ function resetPen(mode = gesture.mode) {
   $('ready-hint').textContent = hints[mode];
 }
 
-function closeCamera() {
+function pauseStudio() {
   clearInterval(timer);
-  tracker.stop();
-  resetPen();
-  pausedAt = null;
+  game?.pause(performance.now());
   loaded = false;
+  $('start').disabled = $('skip').disabled = $('correct').disabled = true;
+  $('start').textContent = 'Loading tracker…';
+  $('status').classList.remove('tracked');
+  $('status').textContent = 'Loading…';
+  resetPen();
+}
+
+function closeCamera() {
+  tracker.stop();
+  pauseStudio();
+  wakeLock?.then(lock => lock?.release()).catch(() => {});
+  wakeLock = undefined;
+  suspended = false;
 }
 
 function cameraError(title, reason) {
-  resetPen();
-  if (game?.phase === 'live') {
-    pausedAt ??= performance.now();
-    clearInterval(timer);
-  }
+  closeCamera();
   $('error-title').textContent = title;
   $('reason').textContent = reason;
   $('error').hidden = false;
 }
 
 function connect() {
-  loaded = false;
-  resetPen();
+  if (document.hidden) return suspend();
+  suspended = false;
+  pauseStudio();
   $('error').hidden = $('notice').hidden = true;
-  $('start').disabled = true;
-  $('status').classList.remove('tracked');
-  $('status').textContent = 'Loading';
+  wakeLock ??= navigator.wakeLock?.request('screen').catch(() => null);
   tracker.start(facing);
+}
+
+function suspend() {
+  if ($('studio').hidden || !$('error').hidden || suspended) return;
+  closeCamera();
+  suspended = true;
+}
+
+function restore() {
+  if (suspended && !document.hidden) connect();
 }
 
 function openStudio() {
@@ -151,17 +176,17 @@ function openStudio() {
 function onFrame(hand, time, frame) {
   if (!loaded) {
     loaded = true;
-    $('start').disabled = false;
-    if (pausedAt !== null) {
-      game.deadline += performance.now() - pausedAt;
-      pausedAt = null;
+    $('start').disabled = $('skip').disabled = $('correct').disabled = false;
+    $('start').textContent = 'Start Round';
+    if (game?.phase === 'live') {
+      game.resume(performance.now());
       startClock();
     }
     if (!game) notice(hints[gesture.mode]);
   }
   const { point, drawing } = gesture.update(hand, time, frame);
   const ready = game?.phase === 'ready';
-  const status = !point ? 'No hand' : drawing && !ready ? 'Drawing' : 'Tracked';
+  const status = !point ? 'No hand' : ready ? 'Ready' : drawing ? 'Drawing' : 'Tracked';
   if ($('status').textContent !== status) {
     $('status').textContent = status;
     $('status').classList.toggle('tracked', Boolean(point));
@@ -205,7 +230,9 @@ $('download').onclick = () => {
   const link = document.createElement('a');
   link.href = ink.snapshot();
   link.download = 'air-sketch.png';
+  document.body.append(link);
   link.click();
+  link.remove();
 };
 
 const colors = { Cyan: '#4dfff0', Pink: '#ff4b9a', Lime: '#ddff52', Violet: '#ae82ff', White: '#ffffff' };
@@ -270,7 +297,9 @@ window.addEventListener('resize', () => {
     ink.resize();
   }
 });
-window.addEventListener('pagehide', home);
+document.addEventListener('visibilitychange', () => document.hidden ? suspend() : restore());
+window.addEventListener('pagehide', suspend);
+window.addEventListener('pageshow', restore);
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline cache unavailable', error));
 }

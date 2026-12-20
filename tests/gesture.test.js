@@ -25,13 +25,21 @@ test('pinch uses a palm-relative gap, hysteresis and two consecutive frames both
 
 test('pinch follows the midpoint and point follows index tip, including mirror and cover crop', () => {
   const g = new Gesture();
-  const frame = { ...square, videoWidth: 800, mirrored: true };
+  const frame = { ...square, height: 300, videoWidth: 800, videoHeight: 300, mirrored: true };
   const input = hand({ x: 0.6, gap: 0.5 });
   const { point } = g.update(input, 0, frame);
   assert.ok(Math.abs(point.x - 0.4) < 1e-9);
   assert.equal(point.y, input[8].y);
   g.reset('point');
   assert.ok(Math.abs(g.update(input, 16, frame).point.x - 0.3) < 1e-9);
+});
+
+test('portrait keeps the full width of a landscape camera feed aligned with the ink', () => {
+  const g = new Gesture('point');
+  const frame = { width: 360, height: 800, videoWidth: 1280, videoHeight: 720 };
+  const { point } = g.update(hand({ x: 0.1 }), 0, frame);
+  assert.ok(Math.abs(point.x - 0.1) < 1e-9);
+  assert.ok(Math.abs(point.y - (0.5 - 0.1 * 202.5 / 800)) < 1e-9);
 });
 
 test('point requires clear extension, keeps a bent index in the hysteresis band, then lifts', () => {
