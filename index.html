@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data:; media-src 'self' blob:">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#101020">
   <title>Air Sketch</title>
@@ -90,8 +91,9 @@
         <div id="secret" hidden>
           <span class="tag">Your word</span>
           <h2 id="word"></h2>
-          <button id="swap" class="pill"><svg><use href="#ic-flip"/></svg>Swap Word</button>
-          <button id="hide" class="primary action">Hide &amp; Pass to Group</button>
+          <button id="swap" class="pill"><svg><use href="#ic-flip"/></svg>Skip Word</button>
+          <p>Skip for free. Pass back to the guessers when ready.</p>
+          <button id="hide" class="primary action">Ready · Hide &amp; Pass</button>
         </div>
       </div>
     </section>
@@ -104,7 +106,7 @@
       <header class="hud">
         <button class="icon" id="exit" aria-label="Exit"><svg><use href="#ic-close"/></svg></button>
         <div id="stats"><b id="time"></b><span><svg><use href="#ic-star"/></svg><b id="score"></b></span></div>
-        <div id="status" role="status">Loading</div>
+        <div id="status" role="status">Loading…</div>
         <button class="icon" id="camera" aria-label="Flip camera"><svg><use href="#ic-flip"/></svg></button>
         <button class="icon" id="background" aria-label="Change background"><svg><use href="#ic-dim"/></svg></button>
         <button class="icon audio" aria-label="Sound" aria-pressed="true"><svg><use href="#ic-sound"/></svg></button>
@@ -113,7 +115,7 @@
       <div id="ready" class="panel" hidden>
         <h2>Aim at the drawer</h2>
         <p id="ready-hint"></p>
-        <button id="start" class="primary action" disabled>Start</button>
+        <button id="start" class="primary action" disabled>Loading tracker…</button>
       </div>
       <div id="tools" class="panel">
         <div class="row">
@@ -150,7 +152,8 @@
   </main>
   <dialog id="guide">
     <h2>How to play</h2>
-    <p><strong>Party Mode</strong>Peek at your word, then hand the phone back. The group films your hand and guesses.</p>
+    <p><strong>Drawer</strong>Tap Show Word. Skip Word is free. Tap Ready · Hide &amp; Pass and hand the phone back.</p>
+    <p><strong>Guessers</strong>Aim the rear camera at the drawer. Tap Start Round when ready. Got It scores a point. Skip ends the round.</p>
     <p><strong>Pinch</strong>Touch thumb to index finger to draw. Open to lift.</p>
     <p><strong>Point</strong>Extend just your index finger. Open your hand to lift.</p>
     <p>Keep your whole hand in view.</p>
