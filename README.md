@@ -8,7 +8,7 @@ Live app: https://bjorntin.github.io/air-sketch/
 
 - **Party Mode** (rear camera, portrait-first): secret word privacy guard, free `Skip Word` before the round starts, 45/60/90s timer, 8 themed word packs (`Movies & TV`, `Marvel`, `Disney & Pixar`, `Cartoons & Anime`, `Video Games`, `Singapore & Food`, `Animals`, `Objects & Actions`, plus `All Mixed` — 240 unique prompts), score tracking, pause/resume on backgrounding, and ink-only PNG round export.
 - **Solo Test** (front camera, mirrored): instant free-draw canvas for testing gestures and strokes.
-- **On-device tracking & security**: 1-Euro smoothing filter, palm-normalized pinch or point gesture detection with hysteresis and 2-frame debounce, 120ms occlusion grace, jump guard, screen wake lock, audio/haptic pen cues, background dim levels, offline service worker caching (`v4`), strict Content-Security-Policy blocking all third-party network requests, and MediaPipe metrics transport stripped to no-ops.
+- **On-device tracking & security**: 1-Euro smoothing filter, palm-normalized pinch or point gesture detection with hysteresis and 2-frame debounce, 120ms occlusion grace, jump guard, screen wake lock, audio/haptic pen cues, background dim levels, offline service worker caching (`v5`), strict Content-Security-Policy blocking all third-party network requests, and MediaPipe metrics transport stripped to no-ops.
 
 ## Run locally
 

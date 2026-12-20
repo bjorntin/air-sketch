@@ -48,7 +48,7 @@ test('MediaPipe loads the local WASM pair without remote endpoints or string com
   }
 });
 
-test('v4 installation caches exactly the app shell and every runtime asset', async t => {
+test('v5 installation caches exactly the app shell and every runtime asset', async t => {
   const scope = 'https://example.test/air-sketch/';
   let install, assets;
   globalThis.self = {
@@ -58,7 +58,7 @@ test('v4 installation caches exactly the app shell and every runtime asset', asy
   };
   globalThis.caches = {
     async open(name) {
-      assert.equal(name, 'air-sketch-' + scope + '-v4');
+      assert.equal(name, 'air-sketch-' + scope + '-v5');
       return { addAll(paths) { assets = paths; } };
     },
   };

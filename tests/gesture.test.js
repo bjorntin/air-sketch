@@ -17,7 +17,7 @@ function hand({ x = 0.5, palm = 0.2, gap = 0.2, extension = 0.5, curl = 1 } = {}
 test('pinch uses a palm-relative gap, hysteresis and two consecutive frames both ways', () => {
   for (const palm of [0.1, 0.25]) {
     const g = new Gesture();
-    const gaps = [0.39, 0.37, 0.42, 0.37, 0.37, 0.51, 0.53, 0.5, 0.55, 0.55, 0.46];
+    const gaps = [0.28, 0.26, 0.3, 0.26, 0.26, 0.35, 0.37, 0.34, 0.39, 0.39, 0.32];
     assert.deepEqual(gaps.map((gap, i) => g.update(hand({ palm, gap }), i * 20, square).drawing),
       [false, false, false, false, true, true, true, true, true, false, false]);
   }
